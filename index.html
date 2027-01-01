@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطبخ العسل | دغموسي</title>
+<meta name="description" content="كتاب وصفات بالعسل">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7d9;--ink:#2d1c05;--honey:#eda50b;--leaf:#45622a;--card:#fffdf3}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#211604;--ink:#fff1c7;--honey:#f2b327;--leaf:#b5cf85;--card:#34240a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 Tajawal,Tahoma,sans-serif;text-align:center}
+main{max-width:430px;margin:auto;padding:24px 18px}
+h1{font:400 64px/1.2 Lalezar,Tahoma,sans-serif}
+.sub{color:var(--leaf);font-weight:700}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0}
+.shot{flex:0 0 70%;aspect-ratio:1/1.1;scroll-snap-align:center;background:var(--honey);color:#2d1c05;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.box{background:var(--card);border:2px solid var(--honey);border-radius:18px;padding:18px}
+.sizes{display:flex;gap:8px;margin-bottom:12px}
+.sizes button{flex:1;font:700 16px Tajawal,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--honey);background:none;color:var(--ink);cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--honey);color:#2d1c05}
+#price{font:400 44px/1.3 Lalezar,sans-serif}
+.buy{display:block;background:#1f6b3a;color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:15px;border-radius:14px;margin-top:10px}
+small{display:block;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>مطبخ العسل</h1>
+  <p class='sub'>كتاب PDF فيه وصفات ساهلة بالعسل</p>
+  <img src='cover.svg' alt='غلاف كتاب مطبخ العسل' style='width:75%;margin:20px 0;border-radius:6px;box-shadow:0 14px 30px #0005'/>
+
+  <div class='box'>
+    <div class='sizes' id='sizes'></div>
+    <div id='price'></div>
+    <a class='buy' href='#' id='buy'>طلب دابا فالواتساب</a>
+    <small>من بعد الخلاص كنصيفطو ليك الكتاب فالواتساب.</small>
+  </div>
+</main>
+
+<script>
+var PHONE = "212600000000"; // نمرة الواتساب ديالك
+var SIZES = [ // [الحجم، الثمن بالدرهم]
+  ["PDF", "00"]
+];
+var box = document.getElementById("sizes");
+function pick(i){
+  var s = SIZES[i];
+  [].forEach.call(box.children, function(b, j){ b.setAttribute("aria-pressed", i === j); });
+  document.getElementById("price").textContent = s[1] + " درهم";
+  document.getElementById("buy").href = "https://wa.me/" + PHONE + "?text=" +
+    encodeURIComponent("السلام، بغيت كتاب مطبخ العسل " + s[0]);
+}
+SIZES.forEach(function(s, i){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = s[0];
+  b.onclick = function(){ pick(i); };
+  box.appendChild(b);
+});
+pick(0);
+</script>
+</body>
+</html>
